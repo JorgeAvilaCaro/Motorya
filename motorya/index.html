@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motorya - Gestión de Inventario</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-gear">⚙️</span>
+            <span class="logo-text"><span class="highlight">M</span>OTORYA</span>
+        </div>
+        <div class="header-info">
+            <span>Dashboard / Inventario</span>
+            <div class="user-profile">
+                <span>Hola, Jorge</span> <span class="user-icon">👤</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout-container">
+        <aside class="sidebar">
+    <nav>
+        <ul>
+            <li><a href="index.html" class="nav-link">Inventario</a></li>
+            <li><a href="ubicaciones.html" class="nav-link">Ubicaciones</a></li>
+            <li><a href="movimientos.html" class="nav-link">Movimientos</a></li>
+        </ul>
+    </nav>
+</aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Inventario de Recambios</h1>
+                <button class="btn-primary" id="btn-abrir-formulario">+ Nuevo recambio</button>
+            </div>
+
+            <section class="search-section">
+                <input type="text" id="buscador" placeholder="Buscar por nombre, código o ubicación..." class="input-search">
+            </section>
+
+            <div class="table-container">
+                <table id="tabla-recambios-main">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>Modelo</th>
+                            <th>Cantidad</th>
+                            <th>Ubicación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-recambios">
+                        <!-- Cargado por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL CORREGIDO -->
+    <div id="modalRecambio" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📦 Registrar Nuevo Recambio</h2>
+                <span class="close" id="btnCerrarModal">&times;</span>
+            </div>
+            <form id="form-nuevo-recambio">
+                <div class="form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Faro Delantero">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Marca</label>
+                        <input type="text" id="marca" required placeholder="Yamaha">
+                    </div>
+                    <div class="form-group">
+                        <label>Modelo</label>
+                        <input type="text" id="modelo" required placeholder="X max">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cantidad Inicial</label>
+                        <input type="number" id="cantidad" required min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Ubicación Detallada</label>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="sel-zona" required>
+                                <option value="" disabled selected>Zona</option>
+                                <option value="Zona 1">Zona 1</option>
+                                <option value="Zona 2">Zona 2</option>
+                            </select>
+                            <select id="sel-pasillo" required>
+                                <option value="" disabled selected>Pasillo</option>
+                                <option value="Pasillo 1">Pasillo 1</option>
+                                <option value="Pasillo 2">Pasillo 2</option>
+                                <option value="Pasillo 3">Pasillo 3</option>
+                            </select>
+                            <select id="sel-estanteria" required>
+                                <option value="" disabled selected>Estante</option>
+                                <option value="Estantería 1">Estantería 1</option>
+                                <option value="Estantería 2">Estantería 2</option>
+                                <option value="Estantería 3">Estantería 3</option>
+                                <option value="Estantería 4">Estantería 4</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="btn-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar en Inventario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Motorya Sistema de Gestión de Desguace - v1.0.0</p>
+    </footer>
+    
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+
+    <div id="modalDetalles" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Detalles del Recambio</h2>
+            <span class="close" onclick="cerrarModalDetalles()">&times;</span>
+        </div>
+        <div style="padding: 1rem; line-height: 2;">
+            <p><strong>Código:</strong> <span id="det-codigo"></span></p>
+            <p><strong>Nombre:</strong> <span id="det-nombre"></span></p>
+            <p><strong>Marca:</strong> <span id="det-marca"></span></p>
+            <p><strong>Modelo:</strong> <span id="det-modelo"></span></p>
+            <p><strong>Stock Actual:</strong> <span id="det-cantidad"></span> unidades</p>
+            <p><strong>Ubicación:</strong> <span id="det-ubicacion"></span></p>
+        </div>
+        <div class="form-actions">
+            <button class="btn-secondary" onclick="cerrarModalDetalles()">Cerrar</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

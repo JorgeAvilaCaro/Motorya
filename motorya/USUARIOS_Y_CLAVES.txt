@@ -1,0 +1,7 @@
+-- Usuario para el Jefe de Taller
+INSERT INTO usuario (nombre, email, password, id_rol) 
+VALUES ('Jorge', 'jorge@motorya.com', 'admin123', 1);
+
+-- Usuario para el Mecánico
+INSERT INTO usuario (nombre, email, password, id_rol) 
+VALUES ('Pedro', 'pedro@motorya.com', 'mecanico123', 2);
